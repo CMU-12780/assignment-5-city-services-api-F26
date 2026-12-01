@@ -8,6 +8,7 @@ from database import engine, Base
 
 # Import routers here as you complete them
 from routers.bridges import router as bridges_router
+from routers.storm_drains import router as storm_drains_router
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -30,6 +31,7 @@ app.add_middleware(
 # Register routers
 # TODO: Add your router here using the pattern below
 app.include_router(bridges_router, prefix="/api/bridges", tags=["Bridges"])
+app.include_router(storm_drains_router, prefix="/api/storm-drains", tags=["Storm Drains"])
 
 @app.get("/")
 def root():
@@ -39,7 +41,7 @@ def root():
         "version": "1.0.0",
         "endpoints": [
             "/api/bridges",
-            # Add more as routers are completed
+            "/api/storm-drains",
         ]
     }
 
